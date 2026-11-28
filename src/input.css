@@ -23,8 +23,26 @@
 .animate-infinite-scroll {
   animation: scroll-vertical 25s linear infinite;
 }
-.scroll-container:hover .animate-infinite-scroll {
+.scroll-container:hover .animate-infinite-scroll,
+.scroll-container:focus-within .animate-infinite-scroll {
   animation-play-state: paused;
+}
+
+/* Respect the "reduce motion" setting: no endless scroll, no sliding or fading */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-infinite-scroll {
+    animation: none !important;
+  }
 }
 
 /* Skip link: visually hidden until focused */
@@ -46,7 +64,7 @@
    would also have to sit above the @tailwind directives to be valid CSS. */
 .vc-credit {
   --vc-ink: #f2f2f3;               /* name colour */
-  --vc-dim: rgba(242, 242, 243, .5); /* "designed by" */
+  --vc-dim: rgba(242, 242, 243, .72); /* "designed by" */
   --vc-accent: #b5d9fd;            /* the dot + hover lift */
 
   display: inline-flex;

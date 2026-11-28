@@ -36,7 +36,7 @@ for (const page of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
   let html = before;
   for (const a of ASSETS) {
     // href="dist/output.css" or src="events-data.js", with or without an old ?v=
-    const re = new RegExp(`((?:href|src)=")${escapeRe(a)}(?:\\?v=[0-9a-f]*)?"`, 'g');
+    const re = new RegExp(`((?:href|src)="/?)${escapeRe(a)}(?:\\?v=[0-9a-f]*)?"`, 'g'); // a leading / is kept (404.html uses root-relative paths)
     html = html.replace(re, `$1${a}?v=${versions[a]}"`);
   }
   if (html !== before) {

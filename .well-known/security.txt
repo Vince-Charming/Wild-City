@@ -1,0 +1,4 @@
+Contact: https://commonwildcincy.org/contact
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://commonwildcincy.org/.well-known/security.txt
